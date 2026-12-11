@@ -9,7 +9,7 @@ publish = false
 postgres-integration = ["dep:sqlx", "dep:tokio"]
 
 [dependencies]
-sqlx = { version = "0.8.6", default-features = false, features = ["postgres", "runtime-tokio"], optional = true }
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio"], optional = true }
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt"], optional = true }
 
 [[test]]
