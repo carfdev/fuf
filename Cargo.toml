@@ -1,0 +1,34 @@
+[package]
+name = "fuf"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[features]
+postgres-integration = ["dep:sqlx", "dep:tokio"]
+
+[dependencies]
+sqlx = { version = "0.8.6", default-features = false, features = ["postgres", "runtime-tokio"], optional = true }
+tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt"], optional = true }
+
+[[test]]
+name = "audit_entry"
+path = "tests/audit/domain/audit_entry_test.rs"
+
+[[test]]
+name = "audit_repository"
+path = "tests/audit/application/repositories/audit_repository_test.rs"
+
+[[test]]
+name = "record_audit_entry"
+path = "tests/audit/application/use_cases/record_audit_entry_use_case_test.rs"
+
+[[test]]
+name = "audit_entry_mapper"
+path = "tests/audit/infrastructure/mappers/audit_entry_mapper_test.rs"
+
+[[test]]
+name = "postgres_audit_repository"
+path = "tests/audit/infrastructure/implementations/postgres_audit_repository_test.rs"
+required-features = ["postgres-integration"]

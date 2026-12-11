@@ -1,0 +1,26 @@
+name: Improvement proposal
+description: Propose a feature, test coverage, documentation, or other project improvement.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For suspected vulnerabilities, follow the [security policy](https://github.com/carfdev/fuf/blob/main/SECURITY.md) instead of opening a public issue. Use synthetic data and remove secrets and personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: Describe what could be improved and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: Describe the change you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How to verify it
+      description: If you can, describe how to tell whether the improvement works.

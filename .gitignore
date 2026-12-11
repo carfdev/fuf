@@ -1,0 +1,32 @@
+# Cargo build artifacts (including nested crates)
+target/
+
+# Rustfmt backup files
+**/*.rs.bk
+
+# Profiling and coverage output
+*.profraw
+*.profdata
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Keep Cargo.lock tracked for reproducible builds.
+
+# Keep Markdown references; exclude the original diagram and other local docs.
+/doc/*
+!/doc/*.md
+/doc/entity-relationship-diagram/
+
+# Project-local tooling metadata
+/.atl/
+/.codegraph/

@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem in fuf
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For suspected vulnerabilities, follow the [security policy](https://github.com/carfdev/fuf/blob/main/SECURITY.md) instead of opening a public issue. Use synthetic data and remove secrets and personal information.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest example that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the affected commit or version, OS, Rust version, and any enabled Cargo features.
