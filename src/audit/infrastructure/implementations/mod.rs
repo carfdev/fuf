@@ -1,3 +1,5 @@
+mod postgres_audit_read_repository;
 mod postgres_audit_repository;
 
+pub use postgres_audit_read_repository::PostgresAuditReadRepository;
 pub use postgres_audit_repository::PostgresAuditRepository;
