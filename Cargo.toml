@@ -33,6 +33,10 @@ name = "record_audit_entry"
 path = "tests/audit/application/use_cases/record_audit_entry_use_case_test.rs"
 
 [[test]]
+name = "list_audit_entries"
+path = "tests/audit/application/use_cases/list_audit_entries_use_case_test.rs"
+
+[[test]]
 name = "audit_entry_mapper"
 path = "tests/audit/infrastructure/mappers/audit_entry_mapper_test.rs"
 
