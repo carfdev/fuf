@@ -50,6 +50,12 @@ This change flow concerns user salary payouts. It does not by itself define the 
 
 Neither role may erase audit history. A business correction is recorded as a new audit entry with the actor, reason, and the affected business record's `subject_type` and `subject_id`. The two subject fields are required for a correction and may be absent together for an ordinary entry. A business correction does not reference or replace an earlier audit entry. “View payroll” does not grant authority to approve or execute the AB's employee payroll; that permission remains unspecified. See [Company accounting and employees](company-accounting-and-employees.md).
 
+### Audit trail access
+
+Only the **Principal Administrator** may consult the audit trail. The Operator does not have this permission. Any future entry point for reading audit records must use the private administrative listener and require both individual authentication and per-operation authorization.
+
+The audit query is internal today. A read-only database role limits what its connection can do; it does not identify or authorize the administrator using the application. No HTTP route or CLI exposes the query.
+
 ## Integration plan and access constraints
 
 | ID | Status | Planning rule |

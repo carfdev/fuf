@@ -57,6 +57,8 @@ Run `cargo check` to check the library and `cargo test` to run the test suite. T
 
 The audit repository integration tests are opt-in. Copy [`.env.example`](.env.example) to `.env` and replace the placeholder passwords and port as needed for the dedicated local `fuf_audit_permissions_test` database. `FUF_AUDIT_DATABASE_URL` uses the writer role; `FUF_MIGRATION_DATABASE_URL` uses the migrator role. Apply the audit migration and grant the writer `INSERT` on the payload columns only, not on `id` or `recorded_at`. Do not use a shared or production database.
 
+The current PostgreSQL reader tests use the local migrator to seed and read synthetic records in isolated test transactions. `FUF_AUDIT_READ_DATABASE_URL` is a commented example for a future dedicated test reader; the suite does not require or read it yet.
+
 The tests do not load `.env` automatically. Export its values from your shell before running them:
 
 ```sh

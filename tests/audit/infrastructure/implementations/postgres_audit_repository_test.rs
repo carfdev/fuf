@@ -6,6 +6,9 @@ use fuf::audit::infrastructure::implementations::PostgresAuditRepository;
 use sqlx::postgres::{PgConnectOptions, PgSslMode};
 use sqlx::{Connection, PgConnection};
 
+#[path = "postgres_audit_read_repository_tests.rs"]
+mod read;
+
 const DATABASE: &str = "fuf_audit_permissions_test";
 const ACTOR_PREFIX: &str = "audit-repository-test-";
 

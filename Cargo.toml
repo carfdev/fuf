@@ -13,6 +13,10 @@ sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "r
 tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt"], optional = true }
 
 [[test]]
+name = "cursor_page_request"
+path = "tests/shared/application/pagination/cursor_page_request_test.rs"
+
+[[test]]
 name = "audit_entry"
 path = "tests/audit/domain/audit_entry_test.rs"
 
@@ -21,8 +25,16 @@ name = "audit_repository"
 path = "tests/audit/application/repositories/audit_repository_test.rs"
 
 [[test]]
+name = "audit_read_repository"
+path = "tests/audit/application/repositories/audit_read_repository_test.rs"
+
+[[test]]
 name = "record_audit_entry"
 path = "tests/audit/application/use_cases/record_audit_entry_use_case_test.rs"
+
+[[test]]
+name = "list_audit_entries"
+path = "tests/audit/application/use_cases/list_audit_entries_use_case_test.rs"
 
 [[test]]
 name = "audit_entry_mapper"
