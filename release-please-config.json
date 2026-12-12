@@ -3,7 +3,6 @@
   "packages": {
     ".": {
       "release-type": "rust",
-      "release-as": "0.1.0-alpha.1",
       "versioning": "prerelease",
       "prerelease": true,
       "prerelease-type": "alpha.1",
