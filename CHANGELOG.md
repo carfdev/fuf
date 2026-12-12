@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.0-alpha.2](https://github.com/carfdev/fuf/compare/v0.1.0-alpha.1...v0.1.0-alpha.2) (2026-12-12)
+
+
+### Features
+
+* **audit:** add internal audit queries and cursor pagination ([#5](https://github.com/carfdev/fuf/issues/5)) ([69ad962](https://github.com/carfdev/fuf/commit/69ad96247042b4d279848e7fd59822898b60d14dc74b022bd7797476b5b0b442))
+
+
+### Bug Fixes
+
+* **release:** remove the initial alpha version override ([#8](https://github.com/carfdev/fuf/issues/8)) ([e0f777a](https://github.com/carfdev/fuf/commit/e0f777a54b47a8915a2678f73b36ecdff4f22f33aea9fda58d6d1cad905f1f92))
+
 ## 0.1.0-alpha.1 (2026-12-11)
 
 
