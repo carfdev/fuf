@@ -15,6 +15,7 @@
 | Who is the service for? What does the company invoice? | [Project overview](project-overview.md) |
 | In what order should features be implemented, and why is accounting deferred? | [Feature implementation order](feature-implementation-order.md) |
 | How is each feature structured, and what belongs in each layer? | [Clean architecture per feature](feature-architecture.md) |
+| How will the API format successful, paginated, and error responses? | [API response conventions](api-response-conventions.md) |
 | Which invoice types are in the MVP? Can a user edit or delete one? | [Invoicing and collections](invoicing-and-collections.md) |
 | What happens after a partial payment or an overpayment? | [Invoicing and collections](invoicing-and-collections.md) |
 | Why is there an invoice-like row ending in `(ROT)` or `(RUT)`? | [Invoicing and collections](invoicing-and-collections.md) |
@@ -31,6 +32,7 @@
 | Is registration immediate? What must be accepted before an assignment? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | Can users change their bank account? What happens to payments in flight? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | How are Operator and Principal Administrator different? | [Identity, security and integrations](identity-security-and-integrations.md) |
+| Who may read the audit trail? | [Audit trail access](identity-security-and-integrations.md#audit-trail-access) |
 | Why a separate private administrative listener? Is VPN alone sufficient? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | Which services are real test integrations, exports or simulations? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | Has Lunar, Nordea or any other production bank been selected? | [Identity, security and integrations](identity-security-and-integrations.md) |
