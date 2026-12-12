@@ -25,6 +25,10 @@ name = "audit_repository"
 path = "tests/audit/application/repositories/audit_repository_test.rs"
 
 [[test]]
+name = "audit_read_repository"
+path = "tests/audit/application/repositories/audit_read_repository_test.rs"
+
+[[test]]
 name = "record_audit_entry"
 path = "tests/audit/application/use_cases/record_audit_entry_use_case_test.rs"
 

@@ -18,3 +18,9 @@ impl<C> CursorPageRequest<C> {
         self.cursor.as_ref()
     }
 }
+
+/// A page of results and a cursor only when more results are available.
+pub struct CursorPage<T, C> {
+    pub items: Vec<T>,
+    pub next_cursor: Option<C>,
+}
