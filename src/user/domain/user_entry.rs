@@ -4,6 +4,10 @@ use super::user_entry_error::UserEntryError;
 pub struct UserId(String);
 
 impl UserId {
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
     pub fn new(value: &str) -> Result<Self, UserEntryError> {
         let bytes = value.as_bytes();
         let valid = bytes.len() == 36

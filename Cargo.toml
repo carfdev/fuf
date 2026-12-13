@@ -33,6 +33,10 @@ name = "user_use_cases"
 path = "tests/user/application/use_cases/user_use_cases_test.rs"
 
 [[test]]
+name = "user_mapper"
+path = "tests/user/infrastructure/mappers/user_mapper_test.rs"
+
+[[test]]
 name = "audit_repository"
 path = "tests/audit/application/repositories/audit_repository_test.rs"
 
