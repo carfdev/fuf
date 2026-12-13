@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-alpha.3](https://github.com/carfdev/fuf/compare/v0.1.0-alpha.2...v0.1.0-alpha.3) (2026-12-13)
+
+
+### Features
+
+* **user:** build the invoicing-user core ([#10](https://github.com/carfdev/fuf/issues/10)) ([2ed2247](https://github.com/carfdev/fuf/commit/2ed2247097c635ed4681863aa7688d0b4609747110eebecb845285c1355b9f67))
+
 ## [0.1.0-alpha.2](https://github.com/carfdev/fuf/compare/v0.1.0-alpha.1...v0.1.0-alpha.2) (2026-12-12)
 
 
