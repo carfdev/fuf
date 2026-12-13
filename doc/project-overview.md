@@ -22,7 +22,7 @@ Do not infer that a participant's identity or current Swedish residence is prove
 
 ## Primary business journey
 
-1. A user identifies with BankID, completes the required profile and accepts the contract.
+1. A user's first verified BankID access creates a profile pending completion. The user completes the required profile and accepts the contract before invoicing.
 2. The relevant agreement is linked to an assignment before the assignment is contracted with the customer.
 3. The user creates a multi-line invoice, downloads its Swedish PDF and delivers it to the customer without prior administrative approval.
 4. A confirmed, identified customer collection funds salary calculation. A partial collection funds only its corresponding amount, not the full invoice.

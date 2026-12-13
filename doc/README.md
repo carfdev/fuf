@@ -30,6 +30,7 @@
 | What happens if payroll data or labor rules are missing? | [Company accounting and employees](company-accounting-and-employees.md) |
 | Does the MVP include accounting, K2 and annual accounts? | [Company accounting and employees](company-accounting-and-employees.md) |
 | Is registration immediate? What must be accepted before an assignment? | [Identity, security and integrations](identity-security-and-integrations.md) |
+| What does the first sign-in delivery include? | [First user access delivery](feature-implementation-order.md#first-user-access-delivery) |
 | Can users change their bank account? What happens to payments in flight? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | How are Operator and Principal Administrator different? | [Identity, security and integrations](identity-security-and-integrations.md) |
 | Who may read the audit trail? | [Audit trail access](identity-security-and-integrations.md#audit-trail-access) |

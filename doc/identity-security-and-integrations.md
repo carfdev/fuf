@@ -11,14 +11,22 @@ Related: [Documentation index](README.md) · [Project overview](project-overview
 | ID | Status | Planning rule |
 |---|---|---|
 | SEC-01 | Confirmed scope | Eligible users are adults aged 18 or older who reside in Sweden. How current residence is verified remains open. |
-| SEC-02 | Confirmed scope | BankID is planned for registration, sign-in, and user identity checks; an official BankID test environment exists for development testing. |
-| SEC-03 | Confirmed onboarding | Registration includes profile completion and acceptance of the applicable contract. Preserve the accepted contract version, acceptance time, and user identity. |
+| SEC-02 | Confirmed scope | BankID is the only method in the first delivery for invoicing-user registration and sign-in. Use the official BankID test environment for development. |
+| SEC-03 | Confirmed onboarding | The first verified BankID access creates a profile pending completion. Email and phone belong to profile completion, not initial registration. Preserve the accepted contract version, acceptance time, and user identity when the applicable contract is accepted. |
 | SEC-04 | Confirmed onboarding | Link each assignment to the relevant agreement before contracting that assignment with the client. |
-| SEC-05 | Confirmed activation | Activate a user immediately after BankID registration and completion of the required profile and contract steps. Do not add an administrative activation gate. |
+| SEC-05 | Confirmed activation | A pending user may sign in but may not invoice. Activate the user immediately after the required profile and contract steps are complete. Do not add an administrative activation gate. |
 | SEC-06 | Open verification detail | Supported identity edge cases and the mechanism for proving current Swedish residence are not defined. BankID identity verification alone does not settle the current-residence check. Tax-residency criteria were not separately selected. |
 | SEC-07 | Open legal validation | Contract wording and the legal sufficiency of the acceptance process require adviser validation; retaining an acceptance record does not itself establish legal sufficiency. |
 
 BankID's documented test environment is distinct from a bank's banking-integration qualification or certificate requirements. Do not conflate BankID test certificates with certificates required by banking APIs. See [BankID: environments](https://www.bankid.com/utvecklare/guider/teknisk-integrationsguide/miljoer).
+
+### User identity and sign-in methods
+
+- `user` owns the invoicing-user record, including its stable internal `UserId`, profile contact details, and `personal_identity_number`. This field represents the Swedish personal identity number (*personnummer*) only; it is not the internal account ID.
+- `auth` owns sign-in method associations and sessions, referencing the invoicing user by `UserId`. A repeat BankID sign-in must resolve to the existing user without creating another profile.
+- Future alternative sign-in methods such as email, SMS, or social sign-in may only sign in to a previously verified account. They do not start registration. No additional method is selected for the first delivery.
+
+The [first user access delivery](feature-implementation-order.md#first-user-access-delivery) completes and tests the independent `user` core first, then connects BankID registration and sign-in and verifies them over local HTTP, without a frontend. Exact session and endpoint contracts remain [open](open-decisions.md#identity-and-administration).
 
 ## Payout account changes
 
@@ -40,6 +48,8 @@ This change flow concerns user salary payouts. It does not by itself define the 
 | SEC-14 | Open mechanism | A loopback-only listener is not reachable directly by a remote VPN client. A private tunnel or relay is needed, but the concrete mechanism remains undecided. |
 | SEC-15 | Confirmed control | Check permissions per operation and retain an administrative audit trail. Audit history must not be erasable by application roles; corrections record actor and reason. |
 | SEC-16 | Not selected | Device certificates or mutual TLS are not approved requirements. Do not treat either as a selected control. |
+
+Administrative sign-in is outside the first user access delivery and is not planned to use BankID. The direction is to keep administrative accounts separate from invoicing-user accounts, even when both belong to the same person. An invoicing-user session does not grant administrative access. The administrative sign-in method and account lifecycle remain [open](open-decisions.md#identity-and-administration).
 
 ### Administrative roles
 

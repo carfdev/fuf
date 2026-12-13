@@ -2,7 +2,7 @@
 
 **Confirmed sequencing decision: implement one feature at a time, prioritizing the user platform.** Accounting will be handled in an external platform in the meantime; internal accounting remains planned scope, but is not an initial-release prerequisite.
 
-Approved: 2026-12-10. This is an implementation sequence, not evidence of implemented behavior or production readiness.
+Baseline approved: 2026-12-10. Initial user access sequence revised: 2026-12-13. This is an implementation sequence, not evidence of implemented behavior or production readiness.
 
 [Documentation index](README.md) · [Project scope](project-overview.md) · [Open decisions](open-decisions.md)
 
@@ -11,8 +11,8 @@ Approved: 2026-12-10. This is an implementation sequence, not evidence of implem
 | Order | Feature directory under `src/` | Why it comes here |
 | --- | --- | --- |
 | 1 | `audit` | Establish sensitive-operation recording from the beginning, without depending on other features. |
-| 2 | `auth` | Provide BankID identification and administrative access with permissions before exposing private operations. |
-| 3 | `user` | Build user profiles, eligibility and payout-account management on authentication. |
+| 2 | `user` | Complete and test the independent invoicing-user core: stable `UserId`, profile, pending status, confirmed profile rules, and persistence. |
+| 3 | `auth` | Use the existing `user` core to build invoicing-user registration and sign-in over HTTP with BankID in its official test environment. |
 | 4 | `contracts` | Record contracts and versioned acceptance for identified users. |
 | 5 | `clients` | Provide the customers that assignments and invoices will reference. |
 | 6 | `assignments` | Link users, clients and contracts, all already available. |
@@ -32,6 +32,17 @@ Approved: 2026-12-10. This is an implementation sequence, not evidence of implem
 | 20 | `accounting` | Implement internal accounting after the movements it must account for exist; use the external platform in the meantime. |
 | 21 | `tax_reporting` | Prepare reports and exports from available payroll and accounting data; handle reporting externally while this feature is deferred. |
 | 22 | `annual_accounts` | Prepare closing and annual accounts using accounting data and the year's tax adjustments. |
+
+## First user access delivery
+
+Steps 2 and 3 form the first user access delivery, in that order:
+
+1. Complete and test the `user` core before starting `auth`. Implement and verify the profile behavior and rules already agreed, without requiring BankID, an HTTP endpoint, or contract acceptance to test the core.
+2. Connect `auth` to that core and verify registration and repeat sign-in through HTTP without building a frontend.
+
+Integrate flows that need another feature once that feature is available: activation requires contract acceptance, and confirming a payout-account change requires fresh BankID authentication. The core does not settle unresolved profile or eligibility rules. See [Identity and activation](identity-security-and-integrations.md#user-identity-and-activation) and [open identity decisions](open-decisions.md#identity-and-administration).
+
+Administrative authentication is designed separately. This delivery does not expose administrative operations or audit reads.
 
 ## Dependency rule
 
