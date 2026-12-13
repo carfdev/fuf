@@ -25,6 +25,10 @@ name = "user_entry"
 path = "tests/user/domain/user_entry_test.rs"
 
 [[test]]
+name = "user_repository"
+path = "tests/user/application/repositories/user_repository_test.rs"
+
+[[test]]
 name = "audit_repository"
 path = "tests/audit/application/repositories/audit_repository_test.rs"
 
