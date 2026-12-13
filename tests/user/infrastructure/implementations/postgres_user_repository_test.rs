@@ -1,6 +1,7 @@
 use std::env;
 
 use fuf::user::application::repositories::{UserRepository, UserRepositoryError};
+use fuf::user::application::use_cases::{CreateUserUseCase, FindUserByIdUseCase};
 use fuf::user::domain::{User, UserId, UserStatus};
 use fuf::user::infrastructure::implementations::PostgresUserRepository;
 use sqlx::postgres::{PgConnectOptions, PgSslMode};
@@ -137,6 +138,36 @@ async fn inserts_users_with_present_and_absent_contacts() {
         stored(&mut transaction).await,
         [expected_row(&first), expected_row(&second)]
     );
+    transaction.rollback().await.unwrap();
+}
+
+#[tokio::test]
+async fn creates_and_reloads_a_pending_user_without_contact_details() {
+    let mut connection = connect().await;
+    let mut transaction = connection.begin().await.unwrap();
+    lock_fixtures(&mut transaction).await;
+    let id = UserId::new(FIRST_ID).unwrap();
+
+    let created = {
+        let mut repository = PostgresUserRepository::new(&mut transaction);
+        CreateUserUseCase::new(&mut repository)
+            .execute(id.clone(), FIRST_NUMBER)
+            .await
+            .unwrap()
+    };
+    let reloaded = {
+        let mut repository = PostgresUserRepository::new(&mut transaction);
+        FindUserByIdUseCase::new(&mut repository)
+            .execute(&id)
+            .await
+            .unwrap()
+            .unwrap()
+    };
+
+    let expected = user(FIRST_ID, FIRST_NUMBER, None, None);
+    assert_same_user(&created, &expected);
+    assert_same_user(&reloaded, &expected);
+    assert_eq!(stored(&mut transaction).await, [expected_row(&expected)]);
     transaction.rollback().await.unwrap();
 }
 
