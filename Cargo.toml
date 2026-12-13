@@ -21,6 +21,22 @@ name = "audit_entry"
 path = "tests/audit/domain/audit_entry_test.rs"
 
 [[test]]
+name = "user_entry"
+path = "tests/user/domain/user_entry_test.rs"
+
+[[test]]
+name = "user_repository"
+path = "tests/user/application/repositories/user_repository_test.rs"
+
+[[test]]
+name = "user_use_cases"
+path = "tests/user/application/use_cases/user_use_cases_test.rs"
+
+[[test]]
+name = "user_mapper"
+path = "tests/user/infrastructure/mappers/user_mapper_test.rs"
+
+[[test]]
 name = "audit_repository"
 path = "tests/audit/application/repositories/audit_repository_test.rs"
 
@@ -43,4 +59,9 @@ path = "tests/audit/infrastructure/mappers/audit_entry_mapper_test.rs"
 [[test]]
 name = "postgres_audit_repository"
 path = "tests/audit/infrastructure/implementations/postgres_audit_repository_test.rs"
+required-features = ["postgres-integration"]
+
+[[test]]
+name = "postgres_user_repository"
+path = "tests/user/infrastructure/implementations/postgres_user_repository_test.rs"
 required-features = ["postgres-integration"]

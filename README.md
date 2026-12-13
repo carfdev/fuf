@@ -27,7 +27,7 @@ Start with the **[documentation index](doc/README.md)**. It routes common questi
 
 ## Repository state
 
-The root Cargo package builds a library with the audit domain and an optional PostgreSQL audit adapter. There is no backend executable yet. The web framework, API contracts, remaining database schema and migrations, and deployment remain open.
+The root Cargo package builds a library with audit and invoicing-user features and optional PostgreSQL adapters. There is no backend executable yet. The web framework, API contracts, remaining database schema and migrations, and deployment remain open.
 
 ```text
 README.md              Project entry point
@@ -68,7 +68,9 @@ set +a
 cargo test --locked --features postgres-integration --test postgres_audit_repository
 ```
 
-The default suite does not require PostgreSQL. Enable `postgres-integration` to compile the PostgreSQL adapter and its integration test target.
+The user repository integration tests use a separate disposable database and the same versioned migrations, not a duplicate schema. See the [PostgreSQL user test setup](tests/user/infrastructure/implementations/fixtures/README.md) for the Docker command and expected role.
+
+The default suite does not require PostgreSQL. Enable `postgres-integration` to compile both PostgreSQL adapters and their integration test targets.
 
 ## Before implementation
 
