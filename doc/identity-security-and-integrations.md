@@ -23,6 +23,7 @@ BankID's documented test environment is distinct from a bank's banking-integrati
 ### User identity and sign-in methods
 
 - `user` owns the invoicing-user record, including its stable internal `UserId`, profile contact details, and `personal_identity_number`. This field represents the Swedish personal identity number (*personnummer*) only; it is not the internal account ID.
+- The user domain accepts a UUID v4 as `UserId` and checks the 12-digit Swedish identity number's calendar date and check digit. Optional contact details must use an unquoted ASCII email address with a DNS-style domain or a phone number in compact international form (`+` followed by digits), respectively. These local checks do not prove assignment, ownership, or reachability.
 - `auth` owns sign-in method associations and sessions, referencing the invoicing user by `UserId`. A repeat BankID sign-in must resolve to the existing user without creating another profile.
 - Future alternative sign-in methods such as email, SMS, or social sign-in may only sign in to a previously verified account. They do not start registration. No additional method is selected for the first delivery.
 
