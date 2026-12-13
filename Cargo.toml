@@ -60,3 +60,8 @@ path = "tests/audit/infrastructure/mappers/audit_entry_mapper_test.rs"
 name = "postgres_audit_repository"
 path = "tests/audit/infrastructure/implementations/postgres_audit_repository_test.rs"
 required-features = ["postgres-integration"]
+
+[[test]]
+name = "postgres_user_repository"
+path = "tests/user/infrastructure/implementations/postgres_user_repository_test.rs"
+required-features = ["postgres-integration"]
