@@ -1,10 +1,12 @@
-# PostgreSQL user repository fixture
+# PostgreSQL user repository tests
 
-Use a fresh, disposable PostgreSQL container. This fixture is not a production migration. The tests require the dedicated database and role `fuf_user_repository_test`, a loopback connection, and synthetic records. Each test rolls back its writes.
+Use a fresh, disposable PostgreSQL container and apply the checked-in migrations in order. The tests require the dedicated database and role `fuf_user_repository_test`, a loopback connection, and synthetic records. Each test rolls back its writes.
 
 From the repository root, with `postgres:17-alpine` already available locally:
 
 ```sh
+(
+set -eu
 password=$(openssl rand -hex 16)
 container=$(docker run --pull never --rm -d -p 127.0.0.1::5432 \
   -e POSTGRES_USER=fuf_user_repository_test \
@@ -17,10 +19,12 @@ for i in $(seq 1 30); do
   fi
   sleep 1
 done
-docker exec -i "$container" psql -v ON_ERROR_STOP=1 \
-  -U fuf_user_repository_test -d fuf_user_repository_test \
-  < tests/user/infrastructure/implementations/fixtures/postgres_user_repository_schema.sql
+for migration in migrations/*.sql; do
+  docker exec -i "$container" psql --single-transaction -v ON_ERROR_STOP=1 \
+    -U fuf_user_repository_test -d fuf_user_repository_test -f - < "$migration"
+done
 port=$(docker port "$container" 5432/tcp | cut -d: -f2)
 FUF_USER_TEST_DATABASE_URL="postgresql://fuf_user_repository_test:$password@127.0.0.1:$port/fuf_user_repository_test" \
   cargo test --locked --features postgres-integration --test postgres_user_repository
+)
 ```
